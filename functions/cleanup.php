@@ -32,6 +32,9 @@ require_once __DIR__ . '/setup/class-wus-admin.php';
 /** Login: Login-Screen Branding, Login-Redirects, Security/UX rund um Auth. */
 require_once __DIR__ . '/setup/class-wus-login.php';
 
+/** Security: User-Enumeration unterbinden (REST, Autorenarchiv, Sitemap, oEmbed). */
+require_once __DIR__ . '/setup/class-wus-security.php';
+
 /** Content: Content-Filters, Shortcodes, CPT/Tax (falls bei dir dort), Editor-Defaults. */
 require_once __DIR__ . '/setup/class-wus-content.php';
 
@@ -67,7 +70,11 @@ add_action('after_setup_theme', function (): void {
 		if (class_exists('WUS_Login')) {
 				WUS_Login::init();
 		}
-		
+
+		if (class_exists('WUS_Security')) {
+				WUS_Security::init();
+		}
+
 		/**
 		 * Menus: Menu-Locations + Walker/Helpers.
 		 * Muss früh genug initialisieren, damit WP Menüs als “supported” erkennt.
