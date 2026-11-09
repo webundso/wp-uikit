@@ -2,6 +2,7 @@
 /* Utility classes for spacing in Gutenberg */
 /*--------------------------------------------------------------*/
 $sizes: (
+  0,
   xs,
   s,
   m,
@@ -17,101 +18,104 @@ $breakpoints: (
   xl: 1600px
 );
 
-@mixin wus-spacing-utilities {
+// 0 → echter Reset, alles andere → theme.json Spacing-Preset
+@function wus-spacing-value($size) {
+  @if $size ==0 {
+    @return 0;
+  }
+
+  @return var(--wp--preset--spacing--#{$size});
+}
+
+@mixin wus-spacing-utilities($suffix: '') {
   @each $size in $sizes {
+    $value: wus-spacing-value($size);
 
     /* Margin */
-    .mt-#{$size} {
-      margin-top: var(--wp--preset--spacing--#{$size}) !important;
+    .mt-#{$size}#{$suffix} {
+      margin-top: $value !important;
     }
 
-    .mb-#{$size} {
-      margin-bottom: var(--wp--preset--spacing--#{$size}) !important;
+    .mb-#{$size}#{$suffix} {
+      margin-bottom: $value !important;
     }
 
-    .ml-#{$size} {
-      margin-left: var(--wp--preset--spacing--#{$size}) !important;
+    .ml-#{$size}#{$suffix} {
+      margin-left: $value !important;
     }
 
-    .mr-#{$size} {
-      margin-right: var(--wp--preset--spacing--#{$size}) !important;
+    .mr-#{$size}#{$suffix} {
+      margin-right: $value !important;
     }
 
-    .m-#{$size} {
-      margin: var(--wp--preset--spacing--#{$size}) !important;
+    .m-#{$size}#{$suffix} {
+      margin: $value !important;
     }
 
     /* Padding */
-    .pt-#{$size} {
-      padding-top: var(--wp--preset--spacing--#{$size}) !important;
+    .pt-#{$size}#{$suffix} {
+      padding-top: $value !important;
     }
 
-    .pb-#{$size} {
-      padding-bottom: var(--wp--preset--spacing--#{$size}) !important;
+    .pb-#{$size}#{$suffix} {
+      padding-bottom: $value !important;
     }
 
-    .pl-#{$size} {
-      padding-left: var(--wp--preset--spacing--#{$size}) !important;
+    .pl-#{$size}#{$suffix} {
+      padding-left: $value !important;
     }
 
-    .pr-#{$size} {
-      padding-right: var(--wp--preset--spacing--#{$size}) !important;
+    .pr-#{$size}#{$suffix} {
+      padding-right: $value !important;
     }
 
-    .p-#{$size} {
-      padding: var(--wp--preset--spacing--#{$size}) !important;
+    .p-#{$size}#{$suffix} {
+      padding: $value !important;
     }
   }
 }
 
-/* Basis (ohne Breakpoint) */
-@include wus-spacing-utilities;
+// Nur Margins: auto zum Zentrieren bzw. Wegschieben
+@mixin wus-margin-auto-utilities($suffix: '') {
+  .m-auto#{$suffix} {
+    margin: auto !important;
+  }
 
-/* Breakpoint-Varianten, z.B. .mt-xl@m */
+  .mx-auto#{$suffix} {
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .my-auto#{$suffix} {
+    margin-top: auto !important;
+    margin-bottom: auto !important;
+  }
+
+  .mt-auto#{$suffix} {
+    margin-top: auto !important;
+  }
+
+  .mb-auto#{$suffix} {
+    margin-bottom: auto !important;
+  }
+
+  .ml-auto#{$suffix} {
+    margin-left: auto !important;
+  }
+
+  .mr-auto#{$suffix} {
+    margin-right: auto !important;
+  }
+}
+
+/* Basis (ohne Breakpoint), z.B. .mt-0, .mx-auto */
+@include wus-spacing-utilities;
+@include wus-margin-auto-utilities;
+
+/* Breakpoint-Varianten, z.B. .mt-0@m, .mx-auto@l */
 @each $bp-name, $bp-value in $breakpoints {
   @media (min-width: $bp-value) {
-    @each $size in $sizes {
-      .mt-#{$size}\@#{$bp-name} {
-        margin-top: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .mb-#{$size}\@#{$bp-name} {
-        margin-bottom: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .ml-#{$size}\@#{$bp-name} {
-        margin-left: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .mr-#{$size}\@#{$bp-name} {
-        margin-right: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .m-#{$size}\@#{$bp-name} {
-        margin: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .pt-#{$size}\@#{$bp-name} {
-        padding-top: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .pb-#{$size}\@#{$bp-name} {
-        padding-bottom: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .pl-#{$size}\@#{$bp-name} {
-        padding-left: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .pr-#{$size}\@#{$bp-name} {
-        padding-right: var(--wp--preset--spacing--#{$size}) !important;
-      }
-
-      .p-#{$size}\@#{$bp-name} {
-        padding: var(--wp--preset--spacing--#{$size}) !important;
-      }
-    }
+    @include wus-spacing-utilities('\\@#{$bp-name}');
+    @include wus-margin-auto-utilities('\\@#{$bp-name}');
   }
 }
-
-// mt-xl@m

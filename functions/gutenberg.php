@@ -329,6 +329,7 @@ add_filter('allowed_block_types_all', function ($allowed_blocks, $editor_context
             'core/html',
             'core/separator',
             'core/spacer',
+            'core/shortcode',
         ];
     }
 

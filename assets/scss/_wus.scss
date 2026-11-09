@@ -6,21 +6,24 @@
 /* 01) Base / Global                                             */
 /*===============================================================*/
 
-html{
+html {
 	// overflow-x: hidden; // (wg fullwidth)
 	// ⚠ Nicht hier setzen: bricht position:sticky global und verändert den Stacking Context.
 	// Stattdessen overflow-x: clip auf den betroffenen Full-Width-Elementen setzen (siehe .block-inner--bleed/--full).
 	// overflow-x: clip; // modernes clip statt hidden, bricht kein sticky
 }
 
-html, body {
+html,
+body {
 	color: var(--wp--preset--color--text);
 	background: var(--wp--preset--color--background);
 	font-family: var(--wp--preset--font-family--base);
 	line-height: 1.6;
 }
 
-strong { font-weight: 700; }
+strong {
+	font-weight: 700;
+}
 
 a,
 a:visited,
@@ -36,8 +39,18 @@ a:active,
 	text-decoration: underline;
 }
 
-h1,h2,h3,h4,h5,h6,
-.uk-h1,.uk-h2,.uk-h3,.uk-h4,.uk-h5,.uk-h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.uk-h1,
+.uk-h2,
+.uk-h3,
+.uk-h4,
+.uk-h5,
+.uk-h6 {
 	font-family: var(--wp--preset--font-family--heading);
 	line-height: 1.25;
 }
@@ -69,46 +82,55 @@ h1,h2,h3,h4,h5,h6,
 	/* Paragraphs */
 	p {
 		margin: 0;
+		margin-bottom: 30px;
 	}
 
 	/* Headings */
-	h1, h2, h3, h4, h5, h6 {
+	h1,
+	h2,
+	h3,
+	h4,
+	h5,
+	h6 {
 		margin: 0;
 		font-family: var(--wp--preset--font-family--heading);
 		line-height: 1.25;
 	}
 
 	h1 {
-	font-size: var(--wp--preset--font-size--xxl);
+		font-size: var(--wp--preset--font-size--xxl);
 	}
-	
+
 	h2 {
 		font-size: var(--wp--preset--font-size--xl);
 	}
-	
+
 	h3 {
 		font-size: var(--wp--preset--font-size--l);
 	}
-	
+
 	h4 {
 		font-size: var(--wp--preset--font-size--m);
 	}
-	
+
 	h5 {
 		font-size: var(--wp--preset--font-size--s);
 	}
-	
+
 	h6 {
 		font-size: var(--wp--preset--font-size--xs);
 	}
 
 	/* Extra Abstand vor Überschriften */
-	h1, h2, h3 {
+	h1,
+	h2,
+	h3 {
 		margin-top: var(--wp--preset--spacing--l);
 	}
 
 	/* Listen */
-	ul, ol {
+	ul,
+	ol {
 		margin: 0;
 		padding-left: 1.2em;
 	}
@@ -129,6 +151,10 @@ h1,h2,h3,h4,h5,h6,
 				color: var(--wp--preset--color--primary-hover);
 			}
 		}
+	}
+
+	em {
+		color: var(--wp--preset--color--text);
 	}
 
 	/* Bilder */
@@ -163,9 +189,11 @@ h1,h2,h3,h4,h5,h6,
 		box-shadow .18s ease,
 		transform .18s ease;
 	will-change: transform;
+
 	&:hover {
 		background-color: var(--wp--preset--color--primary-hover);
 	}
+
 	&:active {
 		background-color: var(--wp--preset--color--primary-active);
 	}
@@ -190,8 +218,13 @@ h1,h2,h3,h4,h5,h6,
 	margin-top: var(--wp--preset--spacing--s);
 }
 
-.uk-navbar-nav > li > a {
-	font-size: var(--wp--preset--font-size--m);
+.uk-navbar-nav {
+	li {
+
+		a {
+			font-size: var(--wp--preset--font-size--m);
+		}
+	}
 }
 
 /* Offcanvas nav */
@@ -216,11 +249,20 @@ h1,h2,h3,h4,h5,h6,
 				border: 0;
 				background: transparent;
 
-				&:before { width: 0; margin: 0; }
+				&:before {
+					width: 0;
+					margin: 0;
+				}
 
 				span {
-					svg polyline { stroke-width: 2.5; stroke: currentColor; }
-					&.up { transform: rotate(180deg); }
+					svg polyline {
+						stroke-width: 2.5;
+						stroke: currentColor;
+					}
+
+					&.up {
+						transform: rotate(180deg);
+					}
 				}
 			}
 
@@ -241,12 +283,22 @@ h1,h2,h3,h4,h5,h6,
 			}
 
 			&.uk-active {
-				> a { color: var(--wp--preset--color--primary); }
-				.uk-accordion-toggle span svg polyline { stroke: var(--wp--preset--color--primary); }
+				> a {
+					color: var(--wp--preset--color--primary);
+				}
+
+				.uk-accordion-toggle span svg polyline {
+					stroke: var(--wp--preset--color--primary);
+				}
 
 				.uk-nav-sub li {
-					a { color: inherit; }
-					&.is-active > a { color: var(--wp--preset--color--primary); }
+					a {
+						color: inherit;
+					}
+
+					&.is-active > a {
+						color: var(--wp--preset--color--primary);
+					}
 				}
 			}
 		}
@@ -260,10 +312,8 @@ h1,h2,h3,h4,h5,h6,
 /* Header */
 
 .header {
-	.uk-logo{
-		img{
-			
-		}
+	.uk-logo {
+		img {}
 	}
 }
 
@@ -278,7 +328,8 @@ h1,h2,h3,h4,h5,h6,
 	cursor: pointer;
 	z-index: 500;
 
-	background: color-mix(in srgb, var(--wp--preset--color--text), transparent 40%);
+	background: transparent;
+	border: 0;
 	transition: opacity .25s ease;
 
 	@include bp-small-down {
@@ -287,9 +338,17 @@ h1,h2,h3,h4,h5,h6,
 	}
 
 	&.active {
-		.top { transform: translateY(12px) rotate(45deg); }
-		.middle { opacity: 0; }
-		.bottom { transform: translateY(-12px) rotate(-45deg); }
+		.top {
+			transform: translateY(12px) rotate(45deg);
+		}
+
+		.middle {
+			opacity: 0;
+		}
+
+		.bottom {
+			transform: translateY(-12px) rotate(-45deg);
+		}
 	}
 
 	span {
@@ -303,8 +362,13 @@ h1,h2,h3,h4,h5,h6,
 		transition: all .35s ease;
 		cursor: pointer;
 
-		&:nth-of-type(2) { top: 22px; }
-		&:nth-of-type(3) { top: 34px; }
+		&:nth-of-type(2) {
+			top: 22px;
+		}
+
+		&:nth-of-type(3) {
+			top: 34px;
+		}
 	}
 }
 
@@ -312,6 +376,7 @@ h1,h2,h3,h4,h5,h6,
 .footer {
 	padding-top: var(--wp--preset--spacing--l);
 	padding-bottom: var(--wp--preset--spacing--l);
+
 	.uk-container {
 		> .uk-grid {
 			row-gap: var(--wp--preset--spacing--m);
@@ -344,7 +409,46 @@ h1,h2,h3,h4,h5,h6,
 }
 
 /*==============================================================*/
-/* 04) Blocks / Gutenberg                                        */
+/* 04) Forms                                                    */
+/*==============================================================*/
+
+
+.wpcf7 {
+	.wpcf7-form-control-wrap {
+		display: block;
+		margin-bottom: 0px;
+
+		input,
+		textarea {
+			border-radius: 5px;
+
+			&:focus {
+				border-color: var(--wp--preset--color--text);
+			}
+
+			&.wpcf7-not-valid {
+				border-color: var(--wp--preset--color--danger);
+
+			}
+		}
+
+		textarea {
+			height: 150px;
+		}
+
+		.wpcf7-not-valid-tip {
+			color: var(--wp--preset--color--danger);
+		}
+	}
+
+	.wpcf7-response-output {
+		border: 0;
+		background: var(--wp--preset--color--blau);
+	}
+}
+
+/*==============================================================*/
+/* 05) Blocks / Gutenberg                                        */
 /*==============================================================*/
 
 /* Block: Seitenabschnitt */
@@ -407,5 +511,8 @@ h1,h2,h3,h4,h5,h6,
 }
 
 
-.wp-block-columns {
+.wp-block-columns {}
+
+.wp-block-button {
+	.wp-block-button__link {}
 }
