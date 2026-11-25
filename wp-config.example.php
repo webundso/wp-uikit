@@ -196,6 +196,7 @@ define('WUS_DISABLE_COMMENTS', true);
 define('WUS_DISABLE_ADMIN_BAR', false); // false | true (Nicht-Admins) | 'all'
 define('WUS_DISABLE_WPAUTOP',  false);
 define('WUS_PAGE_SHOW_TITLE',  true);
+define('WUS_CLASSIC_WIDGETS',  true); // true = Classic Widgets, false = Block-Widget-Editor
 
 // ── 6) Uploads ────────────────────────────────────────────────
 define('WUS_ALLOW_VCF_UPLOAD', true);

@@ -11,6 +11,7 @@ defined('ABSPATH') || exit;
  *
  * Schalter:
  * - WUS_DISABLE_FEEDS (bool): wenn true, keine Feed-Links aktivieren
+ * - WUS_CLASSIC_WIDGETS (bool): wenn true, Classic Widgets statt Block-Widget-Editor (Default: true)
  */
 
 class WUS_Core
@@ -88,9 +89,13 @@ class WUS_Core
 
 				/**
 				 * Widgets Block Editor:
-				 * Deaktiviert den Block-Widgets Screen (zurück zu Classic Widgets).
+				 * Default = Classic Widgets. Für den modernen Block-Widgets Screen
+				 * in wp-config.php setzen: define('WUS_CLASSIC_WIDGETS', false);
 				 */
-				remove_theme_support('widgets-block-editor');
+				$classic_widgets = !defined('WUS_CLASSIC_WIDGETS') || WUS_CLASSIC_WIDGETS;
+				if ($classic_widgets) {
+						remove_theme_support('widgets-block-editor');
+				}
 
 				// Optional: Editor Style (wenn du’s wirklich pflegst)
 				// add_editor_style('editor-style.css');
