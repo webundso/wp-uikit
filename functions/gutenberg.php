@@ -89,6 +89,30 @@ add_action('enqueue_block_editor_assets', function (): void {
 
 
 /* -----------------------------------------------------------------------------
+ * 1b) Classic/Block-Widgets Konflikt vermeiden
+ * -------------------------------------------------------------------------- */
+
+/**
+ * ACF (und ggf. andere Plugins mit WYSIWYG-Feldern) reihen 'wp-editor'
+ * (klassisches TinyMCE) global auf admin-Screens ein, auch wenn der
+ * Block-Widgets-Editor aktiv ist. Das erzeugt die WP-Core-Notice
+ * "wp-editor sollte nicht zusammen mit wp-edit-widgets/wp-customize-widgets
+ * eingereiht werden". Rein kosmetisch (nur bei WP_DEBUG_DISPLAY sichtbar).
+ *
+ * WP Core prüft das in wp_check_widget_editor_deps() auf 'admin_head'
+ * mit Priorität 10 (wp-includes/widgets.php). Ein Dequeue auf
+ * 'admin_enqueue_scripts' greift zu früh, wenn 'wp-editor' erst danach
+ * (z.B. ebenfalls auf 'admin_head', aber früher) eingereiht wird. Deshalb
+ * hier direkt vor der Core-Prüfung ansetzen (Priorität 9 auf 'admin_head').
+ */
+add_action('admin_head', function (): void {
+    if (wp_script_is('wp-edit-widgets', 'enqueued') || wp_script_is('wp-customize-widgets', 'enqueued')) {
+        wp_dequeue_script('wp-editor');
+    }
+}, 9);
+
+
+/* -----------------------------------------------------------------------------
  * 2) Block Kategorie (Inserter)
  * -------------------------------------------------------------------------- */
 
