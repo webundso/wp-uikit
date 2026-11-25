@@ -12,6 +12,7 @@ require_once get_template_directory() . '/functions/webundso.php';
 require_once get_template_directory() . '/functions/cleanup.php';
 require_once get_template_directory() . '/functions/menus.php';
 require_once get_template_directory() . '/functions/gutenberg.php';
+require_once get_template_directory() . '/functions/custom-icons.php';
 
 // Projektspezifische Funktionen, Hooks, CPTs etc.
 require_once get_template_directory() . '/functions/project.php';
