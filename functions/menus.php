@@ -164,7 +164,7 @@ class WUS_UikitWalker extends Walker_Nav_Menu
         $indent = str_repeat("\t", $depth);
 
         if ($depth === 0) {
-            $output .= "\n{$indent}<div class=\"uk-navbar-dropdown\">\n";
+            $output .= "\n{$indent}<div class=\"uk-navbar-dropdown\" uk-dropdown=\"offset: 0\">\n";
             $output .= "{$indent}\t<ul class=\"uk-nav uk-navbar-dropdown-nav\">\n";
         } else {
             // Deep submenus: UIkit sub nav
