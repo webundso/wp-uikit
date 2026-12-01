@@ -3,28 +3,9 @@
 Filename: editor-functions.js
 Description: Gutenberg editor tweaks (styles, formats, panels)
 Author: Noël Girstmair | webundso GmbH
-Last changes: 05.02.2026
+Last changes: 01.12.2026
 =================================================================
 */
-
-// Blockliste ausgeben
-wp.domReady(() => {
-	const blocks = wp.blocks.getBlockTypes().map((b) => ({
-		name: b.name,
-		title: b.title,
-		description: b.description,
-		category: b.category,
-	}));
-
-	// sortiert nach name
-	blocks.sort((a,b) => (a.name > b.name ? 1 : -1));
-
-	console.table(blocks);
-
-	// Wenn du es copy/paste-faehig brauchst:
-	console.log(JSON.stringify(blocks, null, 2));
-});
-
 
 /* global WUS_EDITOR */
 
@@ -45,12 +26,11 @@ wp.domReady(() => {
 	};
 
 	const safeRemovePanel = (panelName) => {
-		if (!wp.data || !wp.data.dispatch) return;
-		const editor = wp.data.dispatch('core/edit-post');
-		if (!editor || !editor.removeEditorPanel) return;
+		// Store fehlt z. B. im Widget-Editor
+		const editor = wp.data?.dispatch('core/editor');
 
 		try {
-			editor.removeEditorPanel(panelName);
+			editor?.removeEditorPanel?.(panelName);
 		} catch (e) {
 			// ignore
 		}
@@ -97,6 +77,17 @@ wp.domReady(() => {
 		}
 	};
 
+	const logBlocks = () => {
+		if (!wp.blocks || !wp.blocks.getBlockTypes) return;
+
+		console.table(
+			wp.blocks
+				.getBlockTypes()
+				.map(({ name, title, category }) => ({ name, title, category }))
+				.sort((a, b) => a.name.localeCompare(b.name))
+		);
+	};
+
 	// Defaults (falls cfg nicht gesetzt)
 	const defaultStylesToRemove = [
 		['core/image', 'default'],
@@ -132,6 +123,11 @@ wp.domReady(() => {
 	];
 
 	wp.domReady(() => {
+		// optional: log blocks
+		if (cfg.logBlocks === true) {
+			logBlocks();
+		}
+
 		// optional: log styles
 		if (cfg.logBlockStyles === true) {
 			logBlockStyles();

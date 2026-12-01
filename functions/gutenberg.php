@@ -54,10 +54,18 @@ add_action('enqueue_block_editor_assets', function (): void {
         return;
     }
 
+    // wp-edit-post nur im Beitrags-/Seiteneditor, nicht im Widget-Editor oder Customizer.
+    $deps   = ['wp-data', 'wp-blocks', 'wp-rich-text', 'wp-dom-ready'];
+    $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+
+    if ($screen && 'post' === $screen->base) {
+        $deps[] = 'wp-edit-post';
+    }
+
     wp_enqueue_script(
         'wus-editor-functions',
         $uri,
-        ['wp-data', 'wp-edit-post', 'wp-blocks', 'wp-rich-text', 'wp-dom-ready'],
+        $deps,
         filemtime($abs),
         true
     );
@@ -68,6 +76,7 @@ add_action('enqueue_block_editor_assets', function (): void {
      */
     $cfg = [
         'disableFullscreen'   => defined('WUS_EDITOR_DISABLE_FULLSCREEN') ? (bool) WUS_EDITOR_DISABLE_FULLSCREEN : true,
+        'logBlocks'           => defined('WUS_EDITOR_LOG_BLOCKS') ? (bool) WUS_EDITOR_LOG_BLOCKS : false,
         'logBlockStyles'      => defined('WUS_EDITOR_LOG_BLOCK_STYLES') ? (bool) WUS_EDITOR_LOG_BLOCK_STYLES : false,
 
         'removePanels'        => defined('WUS_EDITOR_REMOVE_PANELS') ? (bool) WUS_EDITOR_REMOVE_PANELS : false,
@@ -86,30 +95,6 @@ add_action('enqueue_block_editor_assets', function (): void {
         'before'
     );
 });
-
-
-/* -----------------------------------------------------------------------------
- * 1b) Classic/Block-Widgets Konflikt vermeiden
- * -------------------------------------------------------------------------- */
-
-/**
- * ACF (und ggf. andere Plugins mit WYSIWYG-Feldern) reihen 'wp-editor'
- * (klassisches TinyMCE) global auf admin-Screens ein, auch wenn der
- * Block-Widgets-Editor aktiv ist. Das erzeugt die WP-Core-Notice
- * "wp-editor sollte nicht zusammen mit wp-edit-widgets/wp-customize-widgets
- * eingereiht werden". Rein kosmetisch (nur bei WP_DEBUG_DISPLAY sichtbar).
- *
- * WP Core prüft das in wp_check_widget_editor_deps() auf 'admin_head'
- * mit Priorität 10 (wp-includes/widgets.php). Ein Dequeue auf
- * 'admin_enqueue_scripts' greift zu früh, wenn 'wp-editor' erst danach
- * (z.B. ebenfalls auf 'admin_head', aber früher) eingereiht wird. Deshalb
- * hier direkt vor der Core-Prüfung ansetzen (Priorität 9 auf 'admin_head').
- */
-add_action('admin_head', function (): void {
-    if (wp_script_is('wp-edit-widgets', 'enqueued') || wp_script_is('wp-customize-widgets', 'enqueued')) {
-        wp_dequeue_script('wp-editor');
-    }
-}, 9);
 
 
 /* -----------------------------------------------------------------------------

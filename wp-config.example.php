@@ -206,6 +206,7 @@ define('WUS_ALLOW_SVG_UPLOAD', false); // lieber Plugin "Safe SVG" nutzen
 define('WUS_DISABLE_REMOTE_PATTERNS', true);
 define('WUS_DISABLE_CORE_PATTERNS',   true);
 define('WUS_EDITOR_DISABLE_FULLSCREEN', true);
+define('WUS_EDITOR_LOG_BLOCKS', false);
 define('WUS_EDITOR_REMOVE_FORMATS',   true);
 define('WUS_EDITOR_REMOVE_BLOCK_STYLES', true);
 
